@@ -31,13 +31,13 @@
         <tbody>
             @foreach ($data as $item)
             <tr>
-                <td class="align-middle">{{ $item->id }}</td>
-                <td class="align-middle"><img style="width: 100px; height: 100px" src="{{asset($item->foto) }}"></td>
+                <td class="align-middle">{{ $loop->iteration }}</td>
+                <td class="align-middle"><img style="width: 100px; height: 100px" src="{{asset('storage/' . $item->foto) }}"></td>
                 <td class="align-middle">{{ $item->name }}</td>
                 <td class="align-middle">Rp.{{ $item->harga }}</td>
                 <td>
-                    <a class="btn btn-primary align-middle" href="{{ route('edit') }}">Edit</a>
-                    <a class="btn btn-danger align-middle" href="{{ route('hapus') }}">Hapus</a>
+                    <a class="btn btn-primary align-middle" href="{{ route('edit',$item->id) }}">Edit</a>
+                    <a class="btn btn-danger align-middle" href="{{ route('hapus',$item->id ) }}" onclick="return confirm('Yakin Ingin Hapus?')">Hapus</a>
                 </td>
             </tr>
             @endforeach
